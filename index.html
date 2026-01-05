@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Social Media</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f2f4f7;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 600px;
+      background: white;
+      min-height: 100vh;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    header {
+      background-color: #007bff;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 1.5em;
+    }
+
+    .post-box {
+      display: flex;
+      flex-direction: column;
+      padding: 15px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    textarea {
+      resize: none;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 1em;
+      outline: none;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .feed {
+      padding: 15px;
+    }
+
+    .post {
+      background: #f9fafc;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 15px;
+    }
+
+    .post p {
+      margin: 5px 0;
+      font-size: 1em;
+    }
+
+    .like-btn {
+      color: #007bff;
+      cursor: pointer;
+      font-size: 0.9em;
+      user-select: none;
+    }
+
+    .like-btn.liked {
+      color: #e63946;
+      font-weight: bold;
+    }
+
+    .timestamp {
+      font-size: 0.8em;
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>Fake Book</header>
+
+    <div class="post-box">
+      <textarea id="postInput" rows="3" placeholder="What's on your mind?"></textarea>
+      <button onclick="addPost()">Post</button>
+    </div>
+
+    <div id="feed" class="feed">
+      <!-- Posts appear here -->
+    </div>
+  </div>
+
+  <script>
+    const feed = document.getElementById('feed');
+    const postInput = document.getElementById('postInput');
+    let posts = [];
+
+    function addPost() {
+      const text = postInput.value.trim();
+      if (text === '') return alert('Write something before posting!');
+      
+      const post = {
+        text,
+        likes: 0,
+        liked: false,
+        time: new Date().toLocaleString()
+      };
+
+      posts.unshift(post);
+      postInput.value = '';
+      displayPosts();
+    }
+
+    function toggleLike(index) {
+      posts[index].liked = !posts[index].liked;
+      posts[index].likes += posts[index].liked ? 1 : -1;
+      displayPosts();
+    }
+
+    function displayPosts() {
+      feed.innerHTML = '';
+      posts.forEach((post, index) => {
+        const div = document.createElement('div');
+        div.classList.add('post');
+        div.innerHTML = `
+          <p>${post.text}</p>
+          <span class="timestamp">${post.time}</span><br>
+          <span class="like-btn ${post.liked ? 'liked' : ''}" onclick="toggleLike(${index})">
+            ❤️ ${post.likes} Like${post.likes !== 1 ? 's' : ''}
+          </span>
+        `;
+        feed.appendChild(div);
+      });
+    }
+  </script>
+</body>
+</html>
